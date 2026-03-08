@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  
+}
+
+ .main-title{
+      font-family: "Hanken Grotesk", sans-serif;
+  }
+
+  p{
+      font-family: "Hanken Grotesk", sans-serif;
+ 
+  }
+
+  @keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 1s ease-out;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+ 
+}
+
+.blue-bullets {
+  list-style: none;
+  padding-left: 0;
+}
+
+.blue-bullets li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 6px;
+}
+
+.blue-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  background-color: #00e8ff;
+  border-radius: 50%;
+}
+
+.logo-black{
+    font-family: "Hanken Grotesk", sans-serif;
+    font-weight: bold;
+}
+
+.Title{
+      font-family: "Hanken Grotesk", sans-serif !important;
+}
+
+.bg-black{
+  background-color: #101012 !important;
+}
