@@ -13,6 +13,7 @@ export default defineConfig({
           vendor: ['react', 'react-dom', 'react-router-dom'],
           charts: ['recharts'],
           animation: ['framer-motion'],
+          gsap: ['gsap'],
         },
       },
     },

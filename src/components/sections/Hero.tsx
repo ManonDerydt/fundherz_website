@@ -9,8 +9,8 @@ import {
   YAxis,
 } from 'recharts';
 import TiltCard from '../ui/TiltCard';
-import FloatingShape from '../ui/FloatingShape';
 import { CALENDLY_URL, QUARTERLY_DATA } from '../../lib/constants';
+import { useGSAPContext, gsap, ScrollTrigger } from '../../hooks/useGSAP';
 
 const stagger = {
   hidden: {},
@@ -23,19 +23,100 @@ const fadeUp = {
 };
 
 export default function Hero() {
-  return (
-    <section className="relative min-h-screen overflow-hidden bg-fundherz-dark bg-grid-pattern bg-grid px-6 pt-28 pb-16 md:px-12 md:pt-36">
-      {/* Glow */}
-      <div className="pointer-events-none absolute inset-0 bg-glow-radial-lg" />
+  const containerRef = useGSAPContext(() => {
+    // Parallax floating shapes at different speeds
+    gsap.utils.toArray<HTMLElement>('.hero-shape').forEach((el, i) => {
+      const speed = [0.15, 0.3, 0.2, 0.25][i % 4];
+      gsap.to(el, {
+        y: () => -window.innerHeight * speed,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero-section',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+    });
 
-      {/* Floating shapes */}
-      <FloatingShape variant="ring" size={120} className="left-[5%] top-[20%]" delay={0} />
-      <FloatingShape variant="circle" size={40} color="rgba(0,232,255,0.06)" className="right-[10%] top-[15%]" delay={1} />
-      <FloatingShape variant="dot" size={60} className="left-[15%] bottom-[20%]" delay={2} />
-      <FloatingShape variant="ring" size={80} className="right-[5%] bottom-[30%]" delay={0.5} />
+    // Hero content fades + scales down as you scroll past
+    gsap.to('.hero-content', {
+      opacity: 0,
+      scale: 0.95,
+      filter: 'blur(6px)',
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero-section',
+        start: '60% top',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+
+    // Glow intensifies then fades
+    gsap.fromTo(
+      '.hero-glow',
+      { opacity: 0.4 },
+      {
+        opacity: 0.8,
+        scrollTrigger: {
+          trigger: '.hero-section',
+          start: 'top top',
+          end: '40% top',
+          scrub: true,
+        },
+      }
+    );
+
+    // Headline words stagger reveal on load (GSAP for the split effect)
+    const words = gsap.utils.toArray<HTMLElement>('.hero-word');
+    gsap.fromTo(
+      words,
+      { opacity: 0, y: 40, rotateX: -40 },
+      {
+        opacity: 1,
+        y: 0,
+        rotateX: 0,
+        stagger: 0.08,
+        duration: 0.8,
+        ease: 'power3.out',
+        delay: 0.4,
+      }
+    );
+  });
+
+  return (
+    <section
+      ref={containerRef}
+      className="hero-section relative min-h-screen overflow-hidden bg-fundherz-dark bg-grid-pattern bg-grid px-6 pt-28 pb-16 md:px-12 md:pt-36"
+    >
+      {/* Glow */}
+      <div className="hero-glow pointer-events-none absolute inset-0 bg-glow-radial-lg" />
+
+      {/* Floating shapes — GSAP parallax targets */}
+      <div className="hero-shape pointer-events-none absolute left-[5%] top-[20%]">
+        <svg width={120} height={120} viewBox="0 0 120 120">
+          <circle cx={60} cy={60} r={56} fill="none" stroke="rgba(0,232,255,0.12)" strokeWidth={2} />
+        </svg>
+      </div>
+      <div className="hero-shape pointer-events-none absolute right-[10%] top-[15%]">
+        <svg width={40} height={40} viewBox="0 0 40 40">
+          <circle cx={20} cy={20} r={18} fill="rgba(0,232,255,0.06)" />
+        </svg>
+      </div>
+      <div className="hero-shape pointer-events-none absolute left-[15%] bottom-[20%]">
+        <svg width={60} height={60} viewBox="0 0 60 60">
+          <circle cx={30} cy={30} r={10} fill="rgba(0,232,255,0.12)" />
+        </svg>
+      </div>
+      <div className="hero-shape pointer-events-none absolute right-[5%] bottom-[30%]">
+        <svg width={80} height={80} viewBox="0 0 80 80">
+          <circle cx={40} cy={40} r={36} fill="none" stroke="rgba(0,232,255,0.12)" strokeWidth={2} />
+        </svg>
+      </div>
 
       <motion.div
-        className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-12 lg:flex-row lg:items-start lg:gap-16"
+        className="hero-content relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-12 lg:flex-row lg:items-start lg:gap-16"
         variants={stagger}
         initial="hidden"
         animate="visible"
@@ -47,13 +128,22 @@ export default function Hero() {
             Conseil en levee de fonds
           </motion.div>
 
-          <motion.h1
-            variants={fadeUp}
-            className="font-heading text-4xl font-bold leading-tight tracking-tight text-white md:text-5xl lg:text-6xl xl:text-7xl"
-          >
-            Transformez votre{' '}
-            <span className="text-gradient">vision</span> en financement.
-          </motion.h1>
+          {/* Text-split headline — each word is a GSAP target */}
+          <h1 className="font-heading text-4xl font-bold leading-tight tracking-tight text-white md:text-5xl lg:text-6xl xl:text-7xl" style={{ perspective: '600px' }}>
+            {'Transformez votre '.split(' ').map((word, i) => (
+              <span key={i} className="hero-word inline-block" style={{ opacity: 0 }}>
+                {word}&nbsp;
+              </span>
+            ))}
+            <span className="hero-word inline-block text-gradient" style={{ opacity: 0 }}>
+              vision
+            </span>{' '}
+            {'en financement.'.split(' ').map((word, i) => (
+              <span key={`b${i}`} className="hero-word inline-block" style={{ opacity: 0 }}>
+                {word}&nbsp;
+              </span>
+            ))}
+          </h1>
 
           <motion.p
             variants={fadeUp}
@@ -92,7 +182,6 @@ export default function Hero() {
               </span>
             </div>
 
-            {/* Mini KPIs */}
             <div className="mb-4 grid grid-cols-3 gap-3">
               <div className="rounded-xl bg-white/5 p-3 text-center">
                 <div className="font-heading text-lg font-bold text-white">50M+</div>
@@ -108,7 +197,6 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Chart */}
             <div className="h-48 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={QUARTERLY_DATA}>
