@@ -17,8 +17,8 @@ export default function HomePage() {
     <main className="bg-fundherz-dark">
       <Navbar />
       <Hero />
-      <TrustBar />
-      <AnimatedStats />
+      {/* <TrustBar /> */}
+      {/* <AnimatedStats /> */}
       <FundingTypes />
       <WhyUs />
       <DataViz />

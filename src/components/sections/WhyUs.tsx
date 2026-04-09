@@ -9,11 +9,11 @@ const REASONS = [
     title: 'Expertise Multi-Financement',
     description: 'Dilutif, non-dilutif et mixte : on maitrise les trois axes pour trouver la strategie optimale.',
   },
-  {
-    icon: BadgePercent,
-    title: '100% Success Fee',
-    description: 'Aucun frais fixe. Vous ne payez une commission que si le financement est obtenu.',
-  },
+  // {
+  //   icon: BadgePercent,
+  //   title: '100% Success Fee',
+  //   description: 'Aucun frais fixe. Vous ne payez une commission que si le financement est obtenu.',
+  // },
   {
     icon: Users,
     title: 'Accompagnement sur mesure',
@@ -28,13 +28,13 @@ const REASONS = [
 
 export default function WhyUs() {
   return (
-    <section className="bg-fundherz-darker px-6 py-20 md:px-12 md:py-28">
+    <section className="bg-fundherz-dark px-6 py-20 md:px-12 md:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           title="Pourquoi Fundherz"
           subtitle="Un modele aligne sur vos interets, une expertise qui fait la difference."
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 d-flex">
           {REASONS.map((reason, i) => (
             <motion.div
               key={reason.title}

@@ -105,7 +105,7 @@ export default function CTA() {
             <span
               key={i}
               className={`cta-word inline-block ${
-                ['lever', 'des', 'fonds'].includes(word) ? 'text-gradient' : ''
+                ['lever', 'des', 'fonds'].includes(word) ? 'text-[#7bf2ff]' : ''
               }`}
               style={{ opacity: 0 }}
             >
@@ -122,7 +122,7 @@ export default function CTA() {
             href={CALENDLY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-fundherz-accent px-8 py-3.5 font-semibold text-fundherz-dark transition-transform hover:scale-105"
+            className="inline-flex items-center gap-2 rounded-full bg-[#7bf2ff] px-8 py-3.5 font-semibold text-fundherz-dark transition-transform hover:scale-105"
           >
             Prendre rendez-vous
             <ArrowRight size={16} />

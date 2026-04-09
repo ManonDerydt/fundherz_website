@@ -109,7 +109,7 @@ export default function ProcessTimeline() {
           {/* Connecting line (desktop) — GSAP scrub target */}
           <div className="absolute left-0 right-0 top-10 hidden h-[2px] overflow-hidden md:block">
             <div
-              className="process-line-fill h-full bg-gradient-to-r from-fundherz-accent/60 via-fundherz-accent to-fundherz-accent/60"
+              className="process-line-fill h-full bg-[#7bf2ff]"
               style={{ transformOrigin: 'left', scaleX: 0 }}
             />
           </div>
@@ -117,7 +117,7 @@ export default function ProcessTimeline() {
           {/* Connecting line (mobile) — GSAP scrub target */}
           <div className="absolute bottom-0 left-10 top-0 w-[2px] overflow-hidden md:hidden">
             <div
-              className="process-line-fill-v h-full bg-gradient-to-b from-fundherz-accent to-fundherz-accent/0"
+              className="process-line-fill-v h-full bg-[#7bf2ff]"
               style={{ transformOrigin: 'top', scaleY: 0 }}
             />
           </div>
@@ -132,7 +132,7 @@ export default function ProcessTimeline() {
                   style={{ opacity: 0 }}
                 >
                   <div className="process-icon-box relative z-10 flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-2xl border border-fundherz-card-border bg-fundherz-card">
-                    <Icon size={28} className="text-fundherz-accent" />
+                    <Icon size={28} className="text-[#7bf2ff]" />
                     <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-fundherz-accent text-[10px] font-bold text-fundherz-dark">
                       {i + 1}
                     </span>

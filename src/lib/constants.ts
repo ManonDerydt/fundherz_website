@@ -21,9 +21,9 @@ export const QUARTERLY_DATA = [
 ];
 
 export const FUNDING_TYPE_DATA = [
-  { name: 'Dilutif', value: 55, fill: '#00e8ff' },
-  { name: 'Non-Dilutif', value: 30, fill: '#a8f7ff' },
-  { name: 'Mixte', value: 15, fill: '#5ef0ff' },
+  { name: 'Dilutif', value: 55, fill: '#7bf2ff' },
+  { name: 'Non-Dilutif', value: 30, fill: '#7bf2ff' },
+  { name: 'Mixte', value: 15, fill: '#7bf2ff' },
 ];
 
 export const TESTIMONIALS = [
@@ -62,12 +62,12 @@ export const FAQ_ITEMS = [
   {
     question: 'Comment fonctionne votre modele de remuneration ?',
     answer:
-      'Notre commission varie entre 2% et 6% du montant leve, uniquement en cas de succes. Vous ne payez rien tant que le financement n\'est pas obtenu. Ce modele aligne nos interets avec les votres.',
+      'Notre rémunération, comprise entre 3 % et 6 % des fonds levés, est conditionnée au succès de votre opération. Un acompte initial de 5 000 € est requis. Ce modèle garantit un alignement total de nos intérêts avec les vôtres.',
   },
   {
     question: 'Combien de temps dure une levee de fonds en moyenne ?',
     answer:
-      "En moyenne, nos clients bouclent leur financement en 3 a 4 mois. Ce delai varie selon la complexite du dossier, le type de financement et le montant vise.",
+      "En moyenne, nos clients bouclent leur financement en 6 mois. Ce delai varie selon la complexite du dossier, le type de financement et le montant vise. Notre objectif est de garantir un minimum de financement en trois mois.",
   },
   {
     question: 'Quels types de financement proposez-vous ?',
@@ -82,7 +82,7 @@ export const FAQ_ITEMS = [
   {
     question: "Qu'est-ce qui vous differencie des autres leveurs de fonds ?",
     answer:
-      "Notre approche combine expertise multi-financement (dilutif + non-dilutif), un reseau de plus de 500 investisseurs qualifies, et un modele 100% au succes. Nous structurons votre dossier, preparons votre pitch et vous accompagnons jusqu'au closing.",
+      "Notre approche combine expertise multi-financement (dilutif + non-dilutif), un reseau de plus de 500 investisseurs qualifies ainsi qu'un réseau de financeurs non dilutifs. Nous structurons votre dossier, preparons votre pitch et vous accompagnons jusqu'au closing.",
   },
 ];
 
@@ -116,3 +116,4 @@ export const formatEUR = (amount: number): string => {
     maximumFractionDigits: 0,
   }).format(amount);
 };
+

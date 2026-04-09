@@ -5,7 +5,7 @@ import { CALENDLY_URL } from '../../lib/constants';
 
 const NAV_LINKS = [
   { label: 'Expertises', href: '#expertises' },
-  { label: 'Resultats', href: '#resultats' },
+  // { label: 'Resultats', href: '#resultats' },
   { label: 'Simulateur', href: '#simulateur' },
   { label: 'Processus', href: '#processus' },
   { label: 'FAQ', href: '#faq' },
@@ -54,7 +54,7 @@ export default function Navbar() {
             href={CALENDLY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-full bg-fundherz-accent px-4 py-1.5 text-sm font-semibold text-fundherz-dark transition-transform hover:scale-105 lg:flex"
+            className="hidden items-center gap-1.5 rounded-full bg-[#7bf2ff] px-4 py-1.5 text-sm font-semibold text-fundherz-dark transition-transform hover:scale-105 lg:flex"
           >
             Prendre rendez-vous
             <ArrowRight size={14} />

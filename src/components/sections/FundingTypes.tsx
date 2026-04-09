@@ -58,7 +58,7 @@ export default function FundingTypes() {
                 <ul className="mt-5 space-y-2.5">
                   {type.items.map((item) => (
                     <li key={item} className="flex items-center gap-2.5 text-sm text-white/70">
-                      <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-fundherz-accent" />
+                      <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#7bf2ff]" />
                       {item}
                     </li>
                   ))}

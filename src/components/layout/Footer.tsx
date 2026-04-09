@@ -22,7 +22,7 @@ export default function Footer() {
               Navigation
             </h4>
             <ul className="space-y-2">
-              {['Expertises', 'Resultats', 'Simulateur', 'Processus', 'FAQ'].map((item) => (
+              {['Expertises', 'Simulateur', 'Processus', 'FAQ'].map((item) => (
                 <li key={item}>
                   <a
                     href={`#${item.toLowerCase()}`}
@@ -69,13 +69,13 @@ export default function Footer() {
           {/* CTA */}
           <div>
             <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white/30">
-              Pret a lever ?
+              Donnez à votre projet le moyen de ses ambitions
             </h4>
             <a
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-fundherz-accent px-5 py-2.5 text-sm font-semibold text-fundherz-dark transition-transform hover:scale-105"
+              className="inline-flex items-center gap-2 rounded-full bg-[#7bf2ff] px-5 py-2.5 text-sm font-semibold text-fundherz-dark transition-transform hover:scale-105"
             >
               Simuler votre levee
               <ArrowRight size={14} />

@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
  * All ScrollTriggers and tweens created inside are auto-killed on unmount.
  */
 export function useGSAPContext(
-  callback: (ctx: gsap.Context) => void,
+  callback: () => void,
   deps: React.DependencyList = []
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -23,7 +23,7 @@ export function useGSAPContext(
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      callback(ctx!);
+      callback();
     }, containerRef);
 
     return () => ctx.revert();
